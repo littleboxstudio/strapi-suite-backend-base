@@ -2314,6 +2314,10 @@ export interface PluginLittleboxStrapiSuiteLtbStModuleEcommerceProduct
       'plugin::littlebox-strapi-suite.ltb-st-module-ecommerce-product'
     > &
       Schema.Attribute.Private;
+    options: Schema.Attribute.Relation<
+      'oneToMany',
+      'plugin::littlebox-strapi-suite.ltb-st-module-ecommerce-product-option'
+    >;
     publishedAt: Schema.Attribute.DateTime;
     tags: Schema.Attribute.Relation<
       'manyToMany',
@@ -2439,6 +2443,206 @@ export interface PluginLittleboxStrapiSuiteLtbStModuleEcommerceProductCategoryTr
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+  };
+}
+
+export interface PluginLittleboxStrapiSuiteLtbStModuleEcommerceProductOption
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'ltb_st_module_ecommerce_product_options';
+  info: {
+    description: 'Model for managing Littlebox Strapi Suite E-commerce Product Option';
+    displayName: 'Littlebox Strapi Suite - E-commerce Product Option';
+    pluralName: 'ltb-st-module-ecommerce-product-options';
+    singularName: 'ltb-st-module-ecommerce-product-option';
+  };
+  options: {
+    comment: '';
+    draftAndPublish: false;
+  };
+  pluginOptions: {
+    'content-manager': {
+      visible: false;
+    };
+    'content-type-builder': {
+      visible: false;
+    };
+    i18n: {
+      localized: false;
+    };
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'plugin::littlebox-strapi-suite.ltb-st-module-ecommerce-product-option'
+    > &
+      Schema.Attribute.Private;
+    position: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
+    product: Schema.Attribute.Relation<
+      'manyToOne',
+      'plugin::littlebox-strapi-suite.ltb-st-module-ecommerce-product'
+    >;
+    publishedAt: Schema.Attribute.DateTime;
+    translations: Schema.Attribute.Relation<
+      'oneToMany',
+      'plugin::littlebox-strapi-suite.ltb-st-module-ecommerce-product-option-translation'
+    >;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    values: Schema.Attribute.Relation<
+      'oneToMany',
+      'plugin::littlebox-strapi-suite.ltb-st-module-ecommerce-product-option-value'
+    >;
+  };
+}
+
+export interface PluginLittleboxStrapiSuiteLtbStModuleEcommerceProductOptionTranslation
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'ltb_st_module_ecommerce_product_option_translations';
+  info: {
+    description: 'Model for managing Littlebox Strapi Suite E-commerce Product Option Translation';
+    displayName: 'Littlebox Strapi Suite - E-commerce Product Option Translation';
+    pluralName: 'ltb-st-module-ecommerce-product-option-translations';
+    singularName: 'ltb-st-module-ecommerce-product-option-translation';
+  };
+  options: {
+    comment: '';
+    draftAndPublish: false;
+  };
+  pluginOptions: {
+    'content-manager': {
+      visible: false;
+    };
+    'content-type-builder': {
+      visible: false;
+    };
+    i18n: {
+      localized: false;
+    };
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'plugin::littlebox-strapi-suite.ltb-st-module-ecommerce-product-option-translation'
+    > &
+      Schema.Attribute.Private;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    option: Schema.Attribute.Relation<
+      'manyToOne',
+      'plugin::littlebox-strapi-suite.ltb-st-module-ecommerce-product-option'
+    >;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface PluginLittleboxStrapiSuiteLtbStModuleEcommerceProductOptionValue
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'ltb_st_module_ecommerce_product_option_values';
+  info: {
+    description: 'Model for managing Littlebox Strapi Suite E-commerce Product Option Value';
+    displayName: 'Littlebox Strapi Suite - E-commerce Product Option Value';
+    pluralName: 'ltb-st-module-ecommerce-product-option-values';
+    singularName: 'ltb-st-module-ecommerce-product-option-value';
+  };
+  options: {
+    comment: '';
+    draftAndPublish: false;
+  };
+  pluginOptions: {
+    'content-manager': {
+      visible: false;
+    };
+    'content-type-builder': {
+      visible: false;
+    };
+    i18n: {
+      localized: false;
+    };
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'plugin::littlebox-strapi-suite.ltb-st-module-ecommerce-product-option-value'
+    > &
+      Schema.Attribute.Private;
+    option: Schema.Attribute.Relation<
+      'manyToOne',
+      'plugin::littlebox-strapi-suite.ltb-st-module-ecommerce-product-option'
+    >;
+    position: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
+    publishedAt: Schema.Attribute.DateTime;
+    translations: Schema.Attribute.Relation<
+      'oneToMany',
+      'plugin::littlebox-strapi-suite.ltb-st-module-ecommerce-product-option-value-translation'
+    >;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    variants: Schema.Attribute.Relation<
+      'manyToMany',
+      'plugin::littlebox-strapi-suite.ltb-st-module-ecommerce-variant'
+    >;
+  };
+}
+
+export interface PluginLittleboxStrapiSuiteLtbStModuleEcommerceProductOptionValueTranslation
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'ltb_st_module_ecommerce_product_option_value_translations';
+  info: {
+    description: 'Model for managing Littlebox Strapi Suite E-commerce Product Option Value Translation';
+    displayName: 'Littlebox Strapi Suite - E-commerce Product Option Value Translation';
+    pluralName: 'ltb-st-module-ecommerce-product-option-value-translations';
+    singularName: 'ltb-st-module-ecommerce-product-option-value-translation';
+  };
+  options: {
+    comment: '';
+    draftAndPublish: false;
+  };
+  pluginOptions: {
+    'content-manager': {
+      visible: false;
+    };
+    'content-type-builder': {
+      visible: false;
+    };
+    i18n: {
+      localized: false;
+    };
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'plugin::littlebox-strapi-suite.ltb-st-module-ecommerce-product-option-value-translation'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    value: Schema.Attribute.Relation<
+      'manyToOne',
+      'plugin::littlebox-strapi-suite.ltb-st-module-ecommerce-product-option-value'
+    >;
   };
 }
 
@@ -3317,6 +3521,10 @@ export interface PluginLittleboxStrapiSuiteLtbStModuleEcommerceVariant
       'plugin::littlebox-strapi-suite.ltb-st-module-ecommerce-variant'
     > &
       Schema.Attribute.Private;
+    optionValues: Schema.Attribute.Relation<
+      'manyToMany',
+      'plugin::littlebox-strapi-suite.ltb-st-module-ecommerce-product-option-value'
+    >;
     position: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
     price: Schema.Attribute.Integer &
       Schema.Attribute.Required &
@@ -3392,7 +3600,7 @@ export interface PluginLittleboxStrapiSuiteLtbStModuleEcommerceVariantTranslatio
       'plugin::littlebox-strapi-suite.ltb-st-module-ecommerce-variant-translation'
     > &
       Schema.Attribute.Private;
-    option: Schema.Attribute.String & Schema.Attribute.Required;
+    option: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -4172,6 +4380,10 @@ declare module '@strapi/strapi' {
       'plugin::littlebox-strapi-suite.ltb-st-module-ecommerce-product': PluginLittleboxStrapiSuiteLtbStModuleEcommerceProduct;
       'plugin::littlebox-strapi-suite.ltb-st-module-ecommerce-product-category': PluginLittleboxStrapiSuiteLtbStModuleEcommerceProductCategory;
       'plugin::littlebox-strapi-suite.ltb-st-module-ecommerce-product-category-translation': PluginLittleboxStrapiSuiteLtbStModuleEcommerceProductCategoryTranslation;
+      'plugin::littlebox-strapi-suite.ltb-st-module-ecommerce-product-option': PluginLittleboxStrapiSuiteLtbStModuleEcommerceProductOption;
+      'plugin::littlebox-strapi-suite.ltb-st-module-ecommerce-product-option-translation': PluginLittleboxStrapiSuiteLtbStModuleEcommerceProductOptionTranslation;
+      'plugin::littlebox-strapi-suite.ltb-st-module-ecommerce-product-option-value': PluginLittleboxStrapiSuiteLtbStModuleEcommerceProductOptionValue;
+      'plugin::littlebox-strapi-suite.ltb-st-module-ecommerce-product-option-value-translation': PluginLittleboxStrapiSuiteLtbStModuleEcommerceProductOptionValueTranslation;
       'plugin::littlebox-strapi-suite.ltb-st-module-ecommerce-product-tag': PluginLittleboxStrapiSuiteLtbStModuleEcommerceProductTag;
       'plugin::littlebox-strapi-suite.ltb-st-module-ecommerce-product-tag-translation': PluginLittleboxStrapiSuiteLtbStModuleEcommerceProductTagTranslation;
       'plugin::littlebox-strapi-suite.ltb-st-module-ecommerce-product-translation': PluginLittleboxStrapiSuiteLtbStModuleEcommerceProductTranslation;
