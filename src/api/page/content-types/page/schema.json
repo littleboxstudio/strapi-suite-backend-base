@@ -18,11 +18,13 @@
       "tabs": [
         {
           "id": "muxgqu0jlaxffg",
-          "name": "Hero"
+          "name": "Hero",
+          "template": "default"
         },
         {
           "id": "muxgqy5ieodass",
-          "name": "Content"
+          "name": "Content",
+          "template": "home"
         }
       ]
     }
@@ -67,9 +69,11 @@
           "localized": true
         },
         "littlebox-strapi-suite": {
-          "tab": "muxgqu0jlaxffg"
+          "tab": "muxgqu0jlaxffg",
+          "required": true
         }
-      }
+      },
+      "required": false
     },
     "body": {
       "type": "blocks",
@@ -78,7 +82,20 @@
           "localized": true
         },
         "littlebox-strapi-suite": {
-          "tab": "muxgqy5ieodass"
+          "tab": "muxgqy5ieodass",
+          "required": true
+        }
+      }
+    },
+    "homeNote": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        },
+        "littlebox-strapi-suite": {
+          "template": "home",
+          "required": true
         }
       }
     }

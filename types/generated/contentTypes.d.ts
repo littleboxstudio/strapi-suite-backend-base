@@ -500,10 +500,12 @@ export interface ApiPagePage extends Struct.CollectionTypeSchema {
         {
           id: 'muxgqu0jlaxffg';
           name: 'Hero';
+          template: 'default';
         },
         {
           id: 'muxgqy5ieodass';
           name: 'Content';
+          template: 'home';
         },
       ];
     };
@@ -515,6 +517,7 @@ export interface ApiPagePage extends Struct.CollectionTypeSchema {
           localized: true;
         };
         'littlebox-strapi-suite': {
+          required: true;
           tab: 'muxgqy5ieodass';
         };
       }>;
@@ -527,7 +530,18 @@ export interface ApiPagePage extends Struct.CollectionTypeSchema {
           localized: true;
         };
         'littlebox-strapi-suite': {
+          required: true;
           tab: 'muxgqu0jlaxffg';
+        };
+      }>;
+    homeNote: Schema.Attribute.String &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+        'littlebox-strapi-suite': {
+          required: true;
+          template: 'home';
         };
       }>;
     locale: Schema.Attribute.String;
